@@ -1,5 +1,11 @@
-widget "Notion" {
-  meta { owl: 21 }
+widget "Notion Tasks" {
+  meta {
+    owl: 21
+    description: "Manage Notion tasks across databases, filter by due date or project, and adjust the list by voice. Requires a Notion token."
+    version: "1.0.0"
+    license: "MIT"
+    category: "productivity"
+  }
   requires { pacman: ["python"] }
   strings {
     en {
@@ -23,7 +29,7 @@ widget "Notion" {
       voiceAgent: "Ask agent ↗"
       voiceExample: "“Show overdue tasks from the first database, grouped by project”"
       voiceExampleTwo: "“Tomorrow, large text, hide times”"
-      voicePrompt: "Use owl-send to adjust only the display of ~/.config/omalauncher/widgets/25-notion-tasks.owl. Read ~/.config/omalauncher/AGENTS.md and the widget first. Do not change files, secrets or Notion data. Explain unsupported requests. Display request: "
+      voicePrompt: "Use owl-send to adjust only the display of the installed Notion Tasks widget by fogrew in ~/.config/omalauncher/widgets/. Read ~/.config/omalauncher/AGENTS.md and the widget first. Do not change files, secrets or Notion data. Explain unsupported requests. Display request: "
       voiceProject: "Project · "
       onlyOpen: "This mode changes how open tasks appear. Specify a filter."
       resetAll: "Clear property filters for all databases, date, project and title filters"
@@ -85,7 +91,7 @@ widget "Notion" {
       voiceAgent: "Передать агенту ↗"
       voiceExample: "«Покажи просроченные из первой базы, сгруппируй по проектам»"
       voiceExampleTwo: "«На завтра, крупный шрифт, скрой время»"
-      voicePrompt: "Настрой только отображение виджета Notion ~/.config/omalauncher/widgets/25-notion-tasks.owl через owl-send. Сначала прочитай ~/.config/omalauncher/AGENTS.md и файл виджета. Не меняй файлы, секреты и данные в Notion. Если запрос не поддерживается, объясни. Запрос о том, что показать: "
+      voicePrompt: "Настрой только отображение установленного виджета Notion Tasks от fogrew в ~/.config/omalauncher/widgets/ через owl-send. Сначала прочитай ~/.config/omalauncher/AGENTS.md и файл виджета. Не меняй файлы, секреты и данные в Notion. Если запрос не поддерживается, объясни. Запрос о том, что показать: "
       voiceProject: "Проект · "
       onlyOpen: "Этот режим меняет показ открытых задач. Уточните фильтр."
       resetAll: "Снять фильтры по свойствам всех баз, дате, проекту и названию"
@@ -127,7 +133,7 @@ widget "Notion" {
       unknownRequest: "Не удалось определить настройки. Измените запрос или передайте его агенту."
     }
   }
-  size: 3x3
+  size: 6x6
   minSize: 3x3
   fps: exiting ? 60 : refreshLoading ? 20 : 1
 
