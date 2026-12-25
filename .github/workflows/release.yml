@@ -1,0 +1,26 @@
+name: Publish widget
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate version and extract notes
+        run: |
+          python3 scripts/release_notes.py "$GITHUB_REF_NAME" > release-notes.md
+          sha256sum 25-notion-tasks.owl > SHA256SUMS
+      - name: Publish tagged widget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" 25-notion-tasks.owl SHA256SUMS \
+            --verify-tag --title "Notion Tasks $GITHUB_REF_NAME" --notes-file release-notes.md
